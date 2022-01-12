@@ -1,5 +1,3 @@
-# Database Plan
-
 The Database used by the JMT Server is [PostgreSQL](https://www.postgresql.org/). And the ORM used is [Prisma](https://www.prisma.io/).
 
 The Pisma Schema can be found on [`prisma/schema.prisma`](https://github.com/JMT-Inventory/jmt-server/blob/main/prisma/schema.prisma).

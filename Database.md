@@ -8,16 +8,51 @@ The Pisma Schema can be found on [`prisma/schema.prisma`](https://github.com/JMT
 
 column | type | description
 --- | --- | ---
-id* | uuid | Unique identifier
-name* | string | Product name
-sku* | string | SKU Code
+id | uuid | Unique identifier
+name | string | Product name
+sku | string | SKU Code
 description | string | Product description
 brand | [Brand](#brands) | Product brand
-storage* | [Storage](#storages) | Product storage
+brandId | string | Product brand id
+storage | [Storage](#storages) | Product storage
 categories | [Category](#categories)[] | Product categories
 amount | int | Amount of product
-created_at* | timestamp | Product creation date
-updated_at* | timestamp | Product update date
+createdAt | timestamp | Product creation date
+updatedAt | timestamp | Product update date
+
+### Brands
+
+column | type | description
+--- | --- | ---
+id | uuid | Unique identifier
+name | string | Brand name
+description | string | Brand description
+website | string | Brand website
+products | [Product](#products)[] | Products
+createdAt | timestamp | Brand creation date
+updatedAt | timestamp | Brand update date
+
+### Storages
+
+column | type | description
+--- | --- | ---
+id | uuid | Unique identifier
+name | string | Storage name
+description | string | Storage description
+products | [Product](#products)[] | Products in storage
+createdAt | timestamp | Storage creation date
+updatedAt | timestamp | Storage update date
+
+### Categories
+
+column | type | description
+--- | --- | ---
+id | uuid | Unique identifier
+name | string | Category name
+description | string | Category description
+products | [Product](#products)[] | Products in category
+createdAt | timestamp | Category creation date
+updatedAt | timestamp | Category update date
 
 ### Providers
 
@@ -31,39 +66,6 @@ phone | string | Provider phone
 website | string | Provider website
 created_at* | timestamp | Provider creation date
 updated_at* | timestamp | Provider update date
-
-### Storages
-
-column | type | description
---- | --- | ---
-id* | uuid | Unique identifier
-name* | string | Storage name
-description* | string | Storage description
-products | [Product](#products)[] | Products in storage
-created_at* | timestamp | Storage creation date
-updated_at* | timestamp | Storage update date
-
-### Brands
-
-column | type | description
---- | --- | ---
-id* | uuid | Unique identifier
-name* | string | Brand name
-description | string | Brand description
-website | string | Brand website
-created_at* | timestamp | Brand creation date
-updated_at* | timestamp | Brand update date
-
-### Categories
-
-column | type | description
---- | --- | ---
-id* | uuid | Unique identifier
-name* | string | Category name
-description | string | Category description
-products | [Product](#products)[] | Products in category
-created_at* | timestamp | Category creation date
-updated_at* | timestamp | Category update date
 
 ### Product Entry
 
